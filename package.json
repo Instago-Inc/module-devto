@@ -1,0 +1,17 @@
+{
+  "name": "@instago/devto",
+  "version": "1.0.1",
+  "description": "Module devto",
+  "main": "index.js",
+  "type": "commonjs",
+  "license": "UNLICENSED",
+  "keywords": [
+    "instago",
+    "devto"
+  ],
+  "files": [
+    "index.js",
+    "ReadMe.MD",
+    "env.json"
+  ]
+}

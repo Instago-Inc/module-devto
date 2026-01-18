@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>devto Documentation</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 48px 24px;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 28px;
+      }
+      .intro {
+        font-size: 16px;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 16px;
+        color: #cbd5f5;
+      }
+      ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+      }
+      a {
+        color: #93c5fd;
+      }
+      .section {
+        margin-top: 28px;
+      }
+      .muted {
+        color: #94a3b8;
+        font-size: 14px;
+        margin: 6px 0 0;
+      }
+      .code {
+        background: #0b1220;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+        padding: 16px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #e2e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>module/devto - V8 module</h1>
+      <p class="intro">Share and read DEV.to content from workflows without needing a full SDK. This module keeps the surface area small while covering common tasks like listing articles or publishing a new post.</p>
+      <p class="muted">Learn more at <a href="https://instago.ai" target="_blank" rel="noopener">https://instago.ai</a>.</p>
+      <div class="section">
+        <h2>Technical reference</h2>
+        <h1>module/devto - V8 module</h1>
+<p>Share and read DEV.to content from workflows without needing a full SDK. This module keeps the surface area small while covering common tasks like listing articles or publishing a new post.</p>
+<p>It is designed for automation-friendly flows that run inside Instago&#x27;s V8 runtime. Learn more at https://instago.ai.</p>
+<h2>Technical reference</h2>
+<p>Exports:</p>
+<ul>
+<li><code>configure({ apiKey?, apiBase? })</code></li>
+<li><code>publish({ apiKey?, apiBase?, article?, title?, bodyMarkdown?, tags?, published?, description?, canonicalUrl?, mainImage?, organizationId?, series? })</code></li>
+<li><code>listArticles({ username?, page?, per_page?, tag?, tags?, top?, collection_id? })</code></li>
+<li><code>listMyArticles({ apiKey?, page?, per_page? })</code></li>
+<li><code>getArticle({ id })</code></li>
+<li><code>getArticleBySlug({ username?, slug })</code></li>
+<li><code>getUser({ userId })</code></li>
+<li><code>getUserByUsername({ username })</code></li>
+</ul>
+<p>Usage:</p>
+<ul>
+<li>All functions return <code>{ ok, data, error }</code>.</li>
+<li><code>publish</code> accepts either <code>article</code> (DEV.to shape) or top-level fields like <code>title</code> and <code>bodyMarkdown</code>.</li>
+<li><code>listArticles</code> and <code>getArticleBySlug</code> can use <code>username</code> from env when omitted.</li>
+</ul>
+<p>Configuration:</p>
+<ul>
+<li>Optional env keys: <code>devto.apiKey</code>, <code>devto.token</code>, <code>devto.apiBase</code>, <code>devto.username</code></li>
+</ul>
+<p>Examples:</p>
+<pre class="code"><code>
+const devto = require(&#x27;devto@latest&#x27;);
+
+const list = await devto.listArticles({ username: &#x27;guilhermecheng&#x27; });
+</code></pre>
+<pre class="code"><code>
+const devto = require(&#x27;devto@latest&#x27;);
+
+const res = await devto.publish({
+  apiKey: env.DEVTO_API_KEY,
+  title: &#x27;Hello DEV&#x27;,
+  bodyMarkdown: &#x27;# Hello\nThis is an article.&#x27;,
+  tags: [&#x27;devto&#x27;, &#x27;automation&#x27;],
+  published: true
+});
+</code></pre>
+      </div>
+      
+    </main>
+  </body>
+</html>
